@@ -1,0 +1,263 @@
+/* NEZABUVAY — «Світло крізь туман», Stage 14.
+   One bright, misty space: marble angels stand in soft white fog with a low warm sun behind it,
+   and the client's calligraphy (Martina Script C) is written across that air as the voice of the name.
+   Every size, space, surface, light and motion value used by the site is declared here as a token;
+   components read the tokens and never invent their own numbers. */
+:root {
+  /* ---------- Colour: milk and pearl for the air, lilac-slate for shadow and reading, a pale sun for light ---------- */
+  --paper: #f5f4f0;
+  --paper-deep: #ebeae5;
+  --pearl: #e4e5ea;
+  --silver: #dcdde0;
+  --silver-deep: #c7c8cd;
+  --smoke: #9d9fa6;
+  --selenium: #5d606a;
+  --selenium-deep: #464a54;
+  --graphite: #2b2e35;
+  --ink-soft: #42464e;
+  --muted: #5b5f68;
+  --white: #fdfcfa;
+  --sun: #fff3df;
+  --fog: #fffaf2;
+
+  --rule: rgb(43 46 53 / .12);
+  --rule-strong: rgb(43 46 53 / .24);
+  --frost: rgb(255 255 255 / .6);
+  --frost-strong: rgb(255 255 255 / .86);
+
+  /* ---------- Type families: three voices ----------
+     script — Martina Script C, the identity: large, rare, never for information;
+     display — Literata, light, for titles; text — Commissioner, for reading, navigation, prices, phones, buttons */
+  --script: var(--font-script), "Literata Variable", serif;
+  --display: "Literata Variable", Georgia, serif;
+  --text: "Commissioner Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* ---------- Type scale (fluid, one system: every role has its size here) ---------- */
+  --fs-script-hero: clamp(5.4rem, 1.4rem + 14.6vw, 17rem);
+  --fs-script-xl: clamp(4.6rem, 2rem + 16vw, 11rem);
+  --fs-script-l: clamp(3rem, 1.6rem + 4.6vw, 6.6rem);
+  --fs-script-m: clamp(2.3rem, 1.7rem + 2vw, 3.8rem);
+  --fs-display: clamp(2.9rem, 1.5rem + 4.8vw, 6.6rem);
+  --fs-h1-l: clamp(2.7rem, 1.6rem + 3.6vw, 5.6rem);
+  --fs-h1: clamp(2.45rem, 1.6rem + 2.9vw, 4.6rem);
+  --fs-h2: clamp(2.1rem, 1.5rem + 2.1vw, 3.7rem);
+  --fs-title: clamp(1.7rem, 1.38rem + 1vw, 2.45rem);
+  --fs-h3: clamp(1.12rem, 1.06rem + .25vw, 1.26rem);
+  --fs-lead: clamp(1.1rem, 1.03rem + .3vw, 1.27rem);
+  --fs-body: clamp(1.0625rem, 1rem + .2vw, 1.125rem);
+  --fs-small: .9375rem;
+  --fs-caption: .8125rem;
+  --fs-nav: 1rem;
+  --fs-button: 1rem;
+  --fs-price: clamp(1.2rem, 1.1rem + .4vw, 1.42rem);
+  --fs-price-l: clamp(2rem, 1.6rem + 1.2vw, 2.8rem);
+  --fs-phone: clamp(1.18rem, 1.1rem + .3vw, 1.32rem);
+  --fs-phone-l: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
+
+  --lh-script: 1.34;
+  --lh-display: 1;
+  --lh-heading: 1.06;
+  --lh-body: 1.66;
+  --measure: 62ch;
+
+  /* weights: light display, quiet reading, firm figures */
+  --w-display: 280;
+  --w-body: 370;
+  --w-ui: 480;
+  --w-strong: 560;
+
+  /* ---------- Space ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: clamp(40px, 4vw, 56px);
+  --s-8: clamp(56px, 6vw, 88px);
+  --s-9: clamp(72px, 8vw, 128px);
+  --s-section: clamp(88px, 10vw, 168px);
+
+  /* ---------- Layout ---------- */
+  --wrap: 1440px;
+  --gutter: clamp(20px, 4.4vw, 84px);
+  --gap: clamp(14px, 1.6vw, 26px);
+  --header: 88px;
+
+  /* ---------- Surfaces, contours, light ---------- */
+  --r-print: 3px;
+  --r-control: 7px;
+  --r-panel: 16px;
+  --control-h: 56px;
+  --control-h-l: 64px;
+  --seam: 1px;
+  --shadow-print: 0 34px 70px -42px rgb(71 74 83 / .5);
+  --shadow-panel: 0 30px 60px -44px rgb(71 74 83 / .42);
+  --glow: 0 0 0 1px rgb(255 255 255 / .75), 0 0 30px 2px rgb(255 255 255 / .6);
+  --halo: 0 0 0 5px rgb(255 255 255 / .55), 0 0 46px 8px rgb(255 255 255 / .8);
+
+  /* photographs never end in a hard rectangle: they dissolve into the air */
+  --dissolve: radial-gradient(closest-side, #000 52%, rgb(0 0 0 / .55) 76%, transparent 100%);
+
+  /* ---------- Motion ---------- */
+  --t-press: .16s;
+  --t-quick: .32s;
+  --t-calm: .7s;
+  --t-light: 1.3s;
+  --out: cubic-bezier(.19, 1, .22, 1);
+  --soft: cubic-bezier(.33, 0, .2, 1);
+  --develop: cubic-bezier(.2, .55, .25, 1);
+  --press: cubic-bezier(.34, 1.3, .64, 1);
+}
+/* the position of the glint on a control's contour (see ui.module.css) */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 150deg; }
+@media (max-width: 760px) { :root { --header: 70px; --control-h: 54px; --control-h-l: 60px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; scroll-padding-top: calc(var(--header) + 20px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; overflow-x: clip;
+  background: var(--paper); color: var(--graphite);
+  font: var(--w-body) var(--fs-body)/var(--lh-body) var(--text);
+  font-variation-settings: "FLAR" 0;
+  font-synthesis: none; font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+/* the light that travels with the reader: a low warm sun and a cool counter-light */
+body::before {
+  content: ""; position: fixed; z-index: -1; inset: -20vh -20vw; pointer-events: none;
+  background:
+    radial-gradient(42vw 36vw at 18% 12%, rgb(255 243 223 / .85), transparent 70%),
+    radial-gradient(38vw 30vw at 88% 70%, rgb(231 232 238 / .9), transparent 72%);
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before { animation: lightTravel linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes lightTravel { to { transform: translate(14vw, 10vh); } }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .24em; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+a, button, input, label, select, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--selenium-deep); outline-offset: 4px; border-radius: 4px; }
+img { max-width: 100%; }
+main { overflow-x: clip; }
+p { margin: 0 0 1em; }
+figure { margin: 0; }
+address { font-style: normal; }
+strong, b { font-weight: var(--w-strong); }
+::selection { background: var(--silver); color: var(--graphite); }
+
+/* ---------- Headings: Literata at display optical size, set light, never squeezed ---------- */
+:where(h1, h2, h3) { margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+:where(h1, h2) {
+  font-family: var(--display); font-weight: var(--w-display); font-optical-sizing: auto; letter-spacing: -.012em; color: var(--graphite);
+  font-feature-settings: "kern", "liga";
+  /* descenders («у», «д», «щ») hang below the tight display leading: room so they never touch the next line */
+  padding-block-end: .1em;
+}
+h1 { font-size: var(--fs-h1); line-height: var(--lh-display); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); }
+h3 { font-family: var(--text); font-size: var(--fs-h3); font-weight: 540; line-height: 1.3; letter-spacing: -.004em; }
+/* a serif title inside lists and ledgers (package names, article titles, service names) */
+.title { font-family: var(--display); font-weight: 300; font-size: var(--fs-title); line-height: 1.08; letter-spacing: -.01em; }
+
+/* ---------- Martina Script C ----------
+   The calligraphy is set as drawn: no stretching, no tracking (both would break its joins).
+   The line box leaves room above and below for the swashes, and inline padding keeps the outer strokes inside
+   any mask or clipping box. It is always decorative: the same words exist as text nearby or in the page title. */
+.plus { font-variation-settings: "opsz" 14; font-weight: 400; font-style: normal; margin-inline: .04em; }
+.script {
+  display: block; width: fit-content; max-width: 100%;
+  font-family: var(--script); font-weight: 400; font-style: normal; letter-spacing: 0; font-kerning: normal;
+  line-height: var(--lh-script); color: var(--selenium-deep);
+  text-wrap: nowrap;
+}
+.script-glow { text-shadow: 0 0 .25em rgb(255 251 244 / .95), 0 0 .6em rgb(255 251 244 / .6); }
+
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.wrap { width: min(100%, var(--wrap)); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
+.section { padding-block: var(--s-section); }
+.lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; max-width: 44ch; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; z-index: 120; top: 10px; left: 10px; padding: 12px 18px; border-radius: var(--r-control); background: var(--selenium-deep); color: #fff; transform: translateY(-160%); transition: transform .2s; }
+.skip:focus { transform: none; }
+
+/* A caption in the voice of a photo book: what the picture is and where it was taken */
+.caption { margin: 0; font-size: var(--fs-caption); line-height: 1.45; letter-spacing: .01em; color: var(--muted); }
+
+/* ---------- Mist ----------
+   Two sheets of real-looking fog drift slowly in opposite directions; the bank thins out to nothing on all four sides.
+   Place .mist inside a positioned [data-scene]; --mist-h, --mist-y and --mist-a tune height, position and density.
+   --mist-lift (0..1, written by the scroll engine through --p of a parent) lifts the bank as the scene scrolls. */
+.mist {
+  position: absolute; z-index: var(--mist-z, 3); left: 0; right: 0; top: var(--mist-y, auto); bottom: var(--mist-bottom, auto);
+  height: var(--mist-h, 50%); overflow: hidden; pointer-events: none; opacity: var(--mist-a, 1);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 38%, #000 72%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 38%, #000 72%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.mist::before, .mist::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 200%;
+  background: url("/images/fog-a.webp") 0 50% / 50% 100% repeat-x;
+}
+.mist::after { background-image: url("/images/fog-b.webp"); top: 18%; bottom: -8%; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .mist::before { animation: mistDrift 110s linear infinite; }
+  .mist::after { animation: mistDrift 170s linear infinite reverse; }
+}
+@keyframes mistDrift { to { transform: translateX(-50%); } }
+[data-scene]:not([data-live]) .mist::before, [data-scene]:not([data-live]) .mist::after,
+html[data-away] .mist::before, html[data-away] .mist::after { animation-play-state: paused; }
+
+.dissolve {
+  -webkit-mask-image: var(--dissolve); mask-image: var(--dissolve);
+  -webkit-mask-size: 112% 112%; mask-size: 112% 112%; -webkit-mask-position: center; mask-position: center; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+
+/* ---------- Motion ----------
+   Everything that appears on scroll is tied to the scroll position itself, not to a timer.
+   The scroll engine (ScrollProgress) writes --p from 0 to 1 on each [data-reveal] element as it travels into view,
+   and on [data-scroll] scenes as they pass (0 at rest, 1 once scrolled past). Without the engine, with reduced motion,
+   or once the element has been passed, a reveal is at 1: the content is simply there. Nothing waits on a timer. */
+[data-reveal] { --p: 1; }
+[data-scroll] { --p: 0; }
+.page { animation: pageIn .3s ease-out backwards; }
+@keyframes pageIn { from { opacity: 0; } }
+
+/* text and plain blocks: rise and clear as they come in */
+[data-reveal="rise"] { opacity: var(--p); translate: 0 calc((1 - var(--p)) * 22px); }
+
+/* «Проявлення» — a photograph develops out of light as it is scrolled into view.
+   It is done on the image itself (opacity and a brightness that settles to 1): no blend layer, no ground colour and no
+   pseudo-element, so there is nothing that can ever show as a dark box — a picture is correct at every value of --p,
+   with or without JavaScript, and --p defaults to 1 (fully developed). */
+[data-reveal="develop"] img { opacity: var(--p); filter: brightness(calc(1 + (1 - var(--p)) * .7)); scale: calc(1.05 - var(--p) * .05); }
+[data-reveal="develop"][data-done] img { filter: none; }
+/* pictures already on screen develop once, as the page opens */
+.developing img { animation: develop 1.1s var(--develop) both; }
+@keyframes develop { from { opacity: 0; filter: brightness(1.7); } to { opacity: 1; filter: brightness(1); } }
+
+/* calligraphy is written left to right, as light drawn across the line */
+[data-reveal="ink"], .write {
+  padding: .24em .5em .34em .2em; margin: -.24em -.5em -.34em -.2em;
+  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%); mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
+  -webkit-mask-size: 280% 100%; mask-size: 280% 100%; -webkit-mask-position: 0 0; mask-position: 0 0;
+}
+[data-reveal="ink"] { display: inline-block; -webkit-mask-position: calc((1 - var(--p)) * 100%) 0; mask-position: calc((1 - var(--p)) * 100%) 0; }
+.write { display: inline-block; animation: write 1.7s var(--soft) .15s both; }
+@keyframes write { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+
+/* ambient motion runs only while its scene is on screen and the tab is visible */
+[data-scene]:not([data-live]) [data-ambient], html[data-away] [data-ambient] { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  [data-reveal] { --p: 1 !important; }
+  [data-scroll] { --p: 0 !important; }
+  [data-reveal="develop"] img { filter: none; }
+  .write { animation: none; -webkit-mask-image: none; mask-image: none; }
+}

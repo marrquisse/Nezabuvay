@@ -1,0 +1,126 @@
+/* ---------- Wordmark: the name in spaced serif capitals, like a line in a dedication ---------- */
+.wordmark { display: inline-grid; justify-items: start; gap: 6px; min-height: 44px; align-content: center; color: var(--graphite); text-decoration: none; }
+.wordmarkName { font-family: var(--display); font-weight: 340; font-size: clamp(1.3rem, 1.18rem + .45vw, 1.62rem); line-height: .95; letter-spacing: .28em; margin-right: -.28em; }
+.wordmarkNote { font-size: .72rem; font-weight: 420; letter-spacing: .06em; line-height: 1; color: var(--muted); }
+
+/* ---------- Controls ----------
+   Anatomy: a flat surface with softly cut corners; the label; a seam; the icon in its own square cell.
+   Light: a hairline contour carries one small glint of light. On hover the glint travels once around the edge
+   (light passing along the edge of frosted glass), the surface takes a soft spot of light under the pointer,
+   and the whole control is wrapped in white air. On press it settles a little; the arrow loops through its cell.
+   Touch screens get the same press, without hover. Variables: --surface --fg --ring --glint --seam --spot. */
+.btn {
+  --surface: transparent; --fg: var(--graphite); --ring: rgb(43 46 53 / .2); --glint: rgb(43 46 53 / .55);
+  --seam-c: rgb(43 46 53 / .14); --spot: rgb(255 255 255 / .9);
+  --mx: 50%; --my: 50%;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: stretch; max-width: 100%; min-height: var(--control-h);
+  border-radius: var(--r-control); background: var(--surface); color: var(--fg);
+  font-family: var(--text); font-weight: var(--w-ui); font-size: var(--fs-button); line-height: 1.22; letter-spacing: .004em;
+  font-variation-settings: "FLAR" 55;
+  text-decoration: none; text-align: left; border: 0; padding: 0;
+  transition: background-color var(--t-quick) var(--out), color var(--t-quick) var(--out), box-shadow var(--t-calm) var(--out), transform var(--t-press) var(--press);
+}
+/* the contour and its glint */
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--sweep), var(--ring) 0deg 236deg, var(--glint) 286deg, var(--ring) 336deg 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* the light under the pointer, as through matt glass */
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(150px circle at var(--mx) var(--my), var(--spot), transparent 72%);
+  opacity: 0; transition: opacity var(--t-calm) var(--out);
+}
+@media (hover: hover) {
+  .btn:hover { box-shadow: var(--glow); }
+  .btn:hover::before { animation: sweep var(--t-light) var(--soft) both; }
+  .btn:hover::after { opacity: 1; }
+  .btn:hover .cell svg { animation: loop .62s var(--soft); }
+  .btn:hover .cell svg[data-icon="down"] { animation-name: loopDown; }
+  .btn:hover .cell svg[data-icon="diagonal"] { animation-name: loopDiagonal; }
+  .btn:hover .cell svg[data-icon="left"] { animation-name: loopLeft; }
+  .btn:hover .cell svg[data-icon="phone"] { animation: ring .7s var(--soft); }
+}
+.btn:focus-visible { outline: 2px solid var(--selenium-deep); outline-offset: 3px; box-shadow: var(--glow); }
+.btn:focus-visible::before { animation: sweep var(--t-light) var(--soft) both; }
+.btn:active { transform: scale(.982); transition-duration: var(--t-press); }
+.btn:active::after { opacity: 1; transition-duration: 0s; }
+@keyframes sweep { from { --sweep: 150deg; } to { --sweep: 510deg; } }
+@keyframes loop { 45% { transform: translateX(130%); opacity: 0; } 46% { transform: translateX(-130%); opacity: 0; } }
+@keyframes loopDown { 45% { transform: translateY(130%); opacity: 0; } 46% { transform: translateY(-130%); opacity: 0; } }
+@keyframes loopDiagonal { 45% { transform: translate(110%, -110%); opacity: 0; } 46% { transform: translate(-110%, 110%); opacity: 0; } }
+@keyframes loopLeft { 45% { transform: translateX(-130%); opacity: 0; } 46% { transform: translateX(130%); opacity: 0; } }
+@keyframes ring { 20%, 60% { transform: rotate(-12deg); } 40%, 80% { transform: rotate(8deg); } }
+
+.label { position: relative; z-index: 2; flex: 1 1 auto; display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; min-width: 0; padding: 10px 22px 10px 24px; }
+.cell {
+  position: relative; z-index: 2; display: grid; place-items: center; flex: none; width: var(--control-h);
+  overflow: hidden; border-left: var(--seam) solid var(--seam-c);
+}
+.cell svg { opacity: .86; }
+
+.primary {
+  --surface: var(--selenium-deep); --fg: var(--white); --ring: rgb(255 255 255 / .1); --glint: rgb(255 255 255 / .85);
+  --seam-c: rgb(255 255 255 / .16); --spot: rgb(255 255 255 / .17);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1);
+}
+.secondary {
+  --surface: var(--frost); --ring: rgb(43 46 53 / .16); --glint: rgb(43 46 53 / .5);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05); backdrop-filter: blur(10px) saturate(1.05);
+}
+.tertiary { --ring: rgb(43 46 53 / .32); --glint: var(--graphite); }
+@media (hover: hover) {
+  .primary:hover { --surface: #50545e; }
+  .secondary:hover { --surface: var(--frost-strong); }
+  .tertiary:hover { --surface: rgb(255 255 255 / .6); }
+}
+
+/* text link: the label on a hairline that is drawn again from the left on hover; the arrow loops on */
+.text { min-height: 44px; --ring: transparent; --glint: transparent; border-radius: 0; }
+.text::after { display: none; }
+.text .label {
+  padding: 6px 0; background: linear-gradient(currentColor 0 0) left calc(100% - 6px) / 100% 1px no-repeat;
+  transition: background-size var(--t-calm) var(--out);
+}
+.text .cell { width: auto; padding-left: 14px; border: 0; }
+@media (hover: hover) {
+  .text:hover { box-shadow: none; }
+  .text:hover .label { animation: redraw var(--t-calm) var(--out); }
+}
+.text:focus-visible { box-shadow: none; }
+.text:active { transform: none; }
+@keyframes redraw { 0% { background-size: 100% 1px; background-position-x: right; } 49% { background-size: 0 1px; background-position-x: right; } 50% { background-size: 0 1px; background-position-x: left; } }
+
+/* icon button: the cell alone, square */
+.iconOnly .cell { width: var(--control-h); border: 0; }
+
+/* ---------- The phone call ---------- */
+.call { min-height: var(--control-h-l); }
+.call .cell { order: -1; border-left: 0; border-right: var(--seam) solid var(--seam-c); width: var(--control-h-l); }
+.callText { display: grid; gap: 3px; align-content: center; padding-inline: 20px 26px; line-height: 1.1; }
+.callNumber { font-size: var(--fs-phone); font-weight: 540; letter-spacing: .02em; white-space: nowrap; font-variation-settings: "FLAR" 0; }
+.callNote { font-size: .8rem; font-weight: 400; opacity: .84; }
+/* compact: the header */
+.compact { min-height: 52px; }
+.compact .cell { width: 50px; }
+.compact .callText { padding-inline: 16px 20px; gap: 1px; }
+.compact .callNumber { font-size: 1.02rem; }
+.compact .callNote { font-size: .74rem; }
+
+.amount { white-space: nowrap; }
+.amountSmall { font-size: .8em; font-weight: 400; }
+
+@media (max-width: 760px) {
+  .wordmarkName { font-size: 1.22rem; letter-spacing: .2em; margin-right: -.2em; }
+  /* on phones the header call is the handset alone in its cell */
+  .compact .callText { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .compact .cell { width: 52px; border: 0; }
+}
+@media (max-width: 420px) {
+  .label { padding-inline: 18px 16px; }
+  .callText { padding-inline: 16px 18px; }
+  .callNumber { font-size: 1.16rem; }
+}

@@ -1,0 +1,166 @@
+.locked { overflow: hidden; }
+
+/* ---------- Header: lettering straight in the mist; a sheet of frosted glass once the page moves ---------- */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  transition: background-color .5s var(--out), box-shadow .5s var(--out);
+}
+.scrolled {
+  background: rgb(245 244 240 / .8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05); backdrop-filter: blur(14px) saturate(1.05);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .8), 0 10px 30px -24px rgb(71 74 83 / .4);
+}
+.bar { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 44px); min-height: var(--header); }
+.brand { margin-right: auto; }
+.desktop { display: flex; gap: clamp(2px, 1vw, 18px); }
+.desktop a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  font-size: var(--fs-nav); font-weight: 460; font-variation-settings: "FLAR" 55; text-decoration: none; color: var(--graphite);
+}
+.desktop a::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .6s var(--out);
+}
+.desktop a:hover::after, .desktop a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* the header call is the compact phone control of the button system; the menu is a frosted control with the same contour */
+.phone { flex: none; }
+.toggle { display: none; min-height: 52px; }
+.toggle > span:last-child { width: 50px; }
+.toggleGlyph { position: relative; display: block; width: 20px; height: 9px; }
+.toggleGlyph::before, .toggleGlyph::after { content: ""; position: absolute; left: 0; right: 0; height: 1.3px; background: currentColor; transition: transform .45s var(--out); }
+.toggleGlyph::before { top: 0; }
+.toggleGlyph::after { bottom: 0; left: 7px; }
+.close .toggleGlyph::after { left: 0; }
+.close .toggleGlyph::before { transform: translateY(3.85px) rotate(35deg); }
+.close .toggleGlyph::after { transform: translateY(-3.85px) rotate(-35deg); }
+
+/* ---------- Menu: the angel stands behind the list like a print behind tracing paper ---------- */
+.menu {
+  width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
+  overflow-y: auto; overscroll-behavior: contain; color: var(--graphite); background: var(--paper);
+}
+.menu::backdrop { background: rgb(245 244 240 / .7); }
+.menuArt {
+  position: fixed; right: -14%; bottom: -6%; width: min(92vw, 600px); aspect-ratio: 1600 / 1750; pointer-events: none; opacity: .3;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 40%); mask-image: linear-gradient(to top, transparent, #000 40%);
+}
+.menuArt img { object-fit: contain; object-position: bottom right; }
+.menu[open] { animation: menuOpen .5s var(--out) both; }
+.menu[open] .menuArt { animation: menuArt 1.6s var(--develop) both; }
+.menu[data-state="closing"] { animation: menuClose .36s ease-in both; }
+@keyframes menuOpen { from { opacity: 0; } }
+@keyframes menuArt { from { opacity: 0; } }
+@keyframes menuClose { to { opacity: 0; } }
+.menuInner { position: relative; display: flex; flex-direction: column; gap: 28px; min-height: 100%; padding: 0 var(--gutter) max(28px, env(safe-area-inset-bottom)); }
+.menuBar { display: flex; align-items: center; justify-content: space-between; min-height: var(--header); }
+.menuBar .toggle { display: inline-flex; }
+.menuNav { display: grid; }
+.menuNav a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 68px; border-bottom: 1px solid var(--rule); text-decoration: none;
+  font-family: var(--display); font-weight: var(--w-display); font-size: var(--fs-title); line-height: 1.05;
+  animation: itemIn .5s var(--out) both; animation-delay: calc(40ms + var(--i) * 35ms);
+}
+.menuNav a svg { color: var(--selenium); transition: transform .6s var(--out); }
+.menuNav a:hover svg { transform: translateX(6px); }
+.menuNav a[aria-current="page"] { color: var(--selenium); }
+@keyframes itemIn { from { opacity: 0; transform: translateY(14px); } }
+.menuServices p { margin: 0 0 6px; font-size: var(--fs-small); color: var(--muted); }
+.menuServices ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border-top: 1px solid var(--rule); }
+.menuServices li { border-bottom: 1px solid var(--rule); }
+.menuServices a { display: grid; gap: 2px; min-height: 64px; padding: 12px 0; text-decoration: none; font-size: var(--fs-small); }
+.menuServices a > span:first-child { font-weight: 520; }
+.menuContact { margin-top: auto; display: grid; gap: 12px; }
+.menuContact [data-call] { width: 100%; }
+.menuContact p { margin: 0; color: var(--muted); font-size: var(--fs-small); }
+
+/* ---------- Footer: the closing scene ----------
+   The last picture of the site: the angel of grief asleep in the mist on the right, «Не забувай» written large across
+   the air on the left. The ways to reach us stand in the same mist below the words, in front of the picture —
+   nothing is hidden behind motion. As the footer scrolls in (--p of the footer, 0 → 1 while it passes), the angel
+   comes forward a little out of the haze. */
+.footer { position: relative; overflow: clip; margin-top: var(--s-6); background: linear-gradient(180deg, transparent 40%, rgb(235 234 229 / .7)); }
+.finale { position: relative; isolation: isolate; display: grid; align-content: end; min-height: clamp(620px, 64vw, 980px); padding-bottom: var(--s-7); }
+.finaleArt { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.finalePhoto {
+  position: absolute; top: 0; bottom: 4%; right: 0; width: 70%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 46%, rgb(0 0 0 / .5) 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 46%, rgb(0 0 0 / .5) 72%, transparent 100%);
+  scale: calc(1.06 - var(--p) * .06); translate: 0 calc((1 - var(--p)) * 4%);
+}
+.finalePhoto img { object-fit: cover; object-position: 50% 30%; }
+.finaleArt :global(.mist) { --mist-z: 2; --mist-h: 56%; --mist-bottom: -6%; --mist-a: .85; }
+.finaleScript { position: absolute; z-index: 1; left: calc(max(var(--gutter), (100vw - var(--wrap)) / 2 + var(--gutter)) - .1em); top: 6%; margin: 0; font-size: var(--fs-script-xl); }
+.reach {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s-6); align-items: end;
+}
+.reachIntro { grid-column: 1 / span 5; }
+.footTitle { margin-bottom: var(--s-4); font-size: var(--fs-h2); text-shadow: 0 0 24px rgb(255 252 246 / .9); }
+.reachIntro p { max-width: 38ch; margin: 0; color: var(--ink-soft); }
+.footCalls { grid-column: 1 / span 7; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); }
+.footLabel { margin: 0 0 10px; font-size: var(--fs-small); color: var(--muted); }
+.office { grid-column: 1 / span 8; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 32px; padding-top: var(--s-4); border-top: 1px solid var(--rule); font-style: normal; }
+.office > span { display: inline-flex; align-items: flex-start; gap: 10px; color: var(--ink-soft); }
+.office svg { flex: none; margin-top: 3px; color: var(--selenium); }
+
+.footIndex { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); padding-block: var(--s-7) var(--s-5); border-top: 1px solid var(--rule); }
+.footBrand { margin: 0; max-width: 34ch; color: var(--ink-soft); font-size: var(--fs-small); }
+.footIndex ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.footIndex li a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 460; text-decoration: none; background: linear-gradient(currentColor 0 0) left 75% / 0 1px no-repeat; transition: background-size .5s var(--out); }
+.footIndex li a:hover { background-size: 100% 1px; }
+.credits { padding-block: 4px 18px; color: var(--muted); font-size: var(--fs-caption); }
+.credits summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-weight: 500; color: var(--graphite); list-style: none; }
+.credits summary::-webkit-details-marker { display: none; }
+.credits summary::before { content: ""; width: 7px; height: 7px; border: solid var(--selenium); border-width: 0 1.3px 1.3px 0; rotate: -45deg; transition: rotate .4s var(--out); }
+.credits[open] summary::before { rotate: 45deg; }
+.credits p { max-width: 80ch; margin: 6px 0 10px; }
+.credits ul { margin: 0; padding-left: 18px; }
+.credits a { color: var(--graphite); }
+.footLegal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 22px 30px; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--fs-caption); }
+.footLegal p { margin: 0; }
+.footLegal a { font-weight: 560; color: var(--graphite); text-decoration: none; }
+
+/* ---------- Mobile call bar: the phone control, pinned above the browser's own bar ---------- */
+.callBar { display: none; }
+@media (max-width: 1079px) { .desktop { display: none; } .toggle { display: inline-flex; } }
+@media (max-width: 900px) {
+  /* the picture first, the words written across its top; the ways to reach us below, rising into its mist */
+  .finale { min-height: 0; padding-top: min(118vw, 720px); }
+  .finalePhoto { width: 100%; top: 4%; bottom: auto; height: min(112vw, 700px); }
+  .finaleArt :global(.mist) { --mist-bottom: auto; --mist-y: min(70vw, 440px); --mist-h: min(60vw, 380px); }
+  .finaleScript { top: 2%; }
+  .reach { margin-top: calc(min(26vw, 160px) * -1); }
+  .reachIntro, .footCalls, .office { grid-column: 1 / -1; }
+  .footIndex { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footBrand { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .bar { gap: 8px; }
+  .footCalls > * { width: 100%; }
+  .callBar {
+    position: fixed; z-index: 60; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex; align-items: stretch; min-height: 58px; border-radius: var(--r-control);
+    color: var(--white); text-decoration: none; background: rgb(70 74 84 / .95);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 18px 36px -20px rgb(43 46 53 / .55);
+    animation: barIn .5s var(--out) .4s both;
+  }
+  .callBarIcon { display: grid; place-items: center; width: 56px; border-right: 1px solid rgb(255 255 255 / .16); }
+  .callBarText { display: flex; align-items: center; padding-inline: 18px 10px; font-weight: 540; font-size: var(--fs-phone); letter-spacing: .02em; }
+  .callBar small { display: flex; align-items: center; margin-left: auto; padding-right: 18px; opacity: .8; font-size: .8rem; }
+  .callBar:active { box-shadow: var(--glow); }
+  .footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .menuServices ul { grid-template-columns: minmax(0, 1fr); }
+}
+@keyframes barIn { from { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 420px) {
+  .callBar small { display: none; }
+  .callBarText { margin-right: auto; white-space: nowrap; }
+  .callBarWord { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .footIndex { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .bar > .toggle .toggleLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bar > .toggle > span:first-child { padding: 0; flex: 0; }
+}
